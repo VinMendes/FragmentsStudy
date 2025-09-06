@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Linha ESQUERDA (rolagem horizontal) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Button android:id="@+id/btnLeftPushA" android:text="Left: Push A"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btnLeftPushB" android:text="Left: Push B"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+            <Button android:id="@+id/btnLeftPushC" android:text="Left: Push C"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+
+            <Button android:id="@+id/btnLeftPop"  android:text="Left: Pop"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+            <Button android:id="@+id/btnLeftClear" android:text="Left: Clear"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Linha DIREITA (rolagem horizontal) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginTop="6dp">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Button android:id="@+id/btnRightPushA" android:text="Right: Push A"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btnRightPushB" android:text="Right: Push B"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+            <Button android:id="@+id/btnRightPushC" android:text="Right: Push C"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+
+            <Button android:id="@+id/btnRightPop"  android:text="Right: Pop"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+            <Button android:id="@+id/btnRightClear" android:text="Right: Clear"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Mostrar estado (opcional) -->
+    <Button
+        android:id="@+id/btnShow"
+        android:text="Mostrar estado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"/>
+
+    <TextView
+        android:id="@+id/txtInfo"
+        android:text="LEFT stack: 0 | top: (vazio)   ||   RIGHT stack: 0 | top: (vazio)"
+        android:textSize="15sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp" />
+
+    <!-- Dois hosts lado a lado (cada um com sua própria pilha) -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp">
+
+        <FrameLayout
+            android:id="@+id/containerLeft"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#EEEEEE" />
+
+        <FrameLayout
+            android:id="@+id/containerRight"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="#F5F5F5" />
+    </LinearLayout>
+
+</LinearLayout>
